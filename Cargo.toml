@@ -1,0 +1,18 @@
+[package]
+name = "SigmaOS-ucf"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Conffile update tool: three-way merge of .ucf-old/.ucf-new/.ucf-dist with keep/new/merge/force actions"
+
+[lib]
+name = "sigmaos_ucf"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sigmaos-ucf"
+path = "src/main.rs"
+
+[dependencies]
+
+[workspace]
