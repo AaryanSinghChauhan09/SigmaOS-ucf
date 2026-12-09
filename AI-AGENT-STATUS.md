@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-ucf
 - **Description:** Conffile update tool: three-way merge of .ucf-old/.ucf-new/.ucf-dist with keep/new/merge/force actions
-- **Implementation:** Rust crate — 2 source file(s), ~385 LOC
+- **Implementation:** Rust crate — 2 source file(s), ~587 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: per-family Debian convention rules in agent status (2026-12-09)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** ucf: add md5 hashing + /var/lib/ucf/registry model (2026-12-09)
+- **Working tree:** clean
 
 ## Connection status
 
