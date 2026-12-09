@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 2 source file(s), ~587 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** ucf: add md5 hashing + /var/lib/ucf/registry model (2026-12-09)
-- **Working tree:** clean
+- **Last commit:** docs: regenerate AI-AGENT-STATUS.md (2026-12-09)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
