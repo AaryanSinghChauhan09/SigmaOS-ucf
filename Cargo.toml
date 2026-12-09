@@ -14,5 +14,6 @@ name = "sigmaos-ucf"
 path = "src/main.rs"
 
 [dependencies]
+md-5 = "0.10"
 
 [workspace]

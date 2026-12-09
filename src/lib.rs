@@ -6,6 +6,7 @@
 //! (`new`), and optionally the package's pristine dist file
 //! (`dist`), decide the action: keep, install-new, merge, or force.
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::io;
 use std::path::Path;
@@ -248,6 +249,138 @@ pub fn process(
     }
 }
 
+// ---------- md5 hashing + conffile registry (real ucf model) ----------
+
+/// md5 hex digest of bytes — ucf identifies file versions by md5sum.
+pub fn md5_hex(data: &[u8]) -> String {
+    use md5::{Digest, Md5};
+    let mut h = Md5::new();
+    h.update(data);
+    format!("{:x}", h.finalize())
+}
+
+/// One registry record: hashes ucf last saw for old/new/dist + path.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RegistryRecord {
+    /// md5 of the previous (old) version.
+    pub old: String,
+    /// md5 of the maintainer's new version.
+    pub new: String,
+    /// md5 of the dist baseline version.
+    pub dist: String,
+}
+
+/// `/var/lib/ucf/registry`: path → last-seen hashes.
+/// Real format is one `old_md5 new_md5 dist_md5 path` line per entry.
+#[derive(Debug, Default)]
+pub struct Registry {
+    entries: BTreeMap<String, RegistryRecord>,
+}
+
+impl Registry {
+    /// Parse registry text. Malformed lines are skipped (real ucf
+    /// rewrites the registry cleanly on save).
+    pub fn parse(text: &str) -> Self {
+        let mut entries = BTreeMap::new();
+        for line in text.lines() {
+            let f: Vec<&str> = line.split_whitespace().collect();
+            if f.len() >= 4 && f[0].len() == 32 && f[1].len() == 32 && f[2].len() == 32 {
+                entries.insert(
+                    f[3..].join(" "),
+                    RegistryRecord {
+                        old: f[0].to_string(),
+                        new: f[1].to_string(),
+                        dist: f[2].to_string(),
+                    },
+                );
+            }
+        }
+        Self { entries }
+    }
+
+    /// Serialize back to registry format.
+    pub fn render(&self) -> String {
+        let mut out = String::new();
+        for (path, r) in &self.entries {
+            out.push_str(&format!("{} {} {} {}\n", r.old, r.new, r.dist, path));
+        }
+        out
+    }
+
+    /// Load from `path` (missing file → empty registry).
+    pub fn load(path: &Path) -> io::Result<Self> {
+        match fs::read_to_string(path) {
+            Ok(t) => Ok(Self::parse(&t)),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(Self::default()),
+            Err(e) => Err(e),
+        }
+    }
+
+    /// Save atomically (temp + rename).
+    pub fn save(&self, path: &Path) -> io::Result<()> {
+        if let Some(parent) = path.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        let tmp = path.with_extension("tmp");
+        fs::write(&tmp, self.render())?;
+        fs::rename(&tmp, path)
+    }
+
+    pub fn get(&self, path: &str) -> Option<&RegistryRecord> {
+        self.entries.get(path)
+    }
+
+    pub fn record(&mut self, path: &str, rec: RegistryRecord) {
+        self.entries.insert(path.to_string(), rec);
+    }
+
+    pub fn remove(&mut self, path: &str) {
+        self.entries.remove(path);
+    }
+
+    pub fn len(&self) -> usize {
+        self.entries.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.entries.is_empty()
+    }
+}
+
+/// File state classification ucf reports to the user before acting.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ConffileState {
+    /// Installed matches dist (unmodified by admin).
+    Unchanged,
+    /// Installed differs from dist — admin edits present.
+    Modified,
+    /// Installed file absent.
+    Missing,
+    /// New maintainer version differs from what registry saw.
+    ChangedUpstream,
+}
+
+/// Classify conffile state from hashes. `installed`/`dist`/`new` are
+/// md5 hexes; `None` = file absent. `prev_new` is the registry's last
+/// recorded new-version hash.
+pub fn classify_state(
+    installed: Option<&str>,
+    new: &str,
+    dist: Option<&str>,
+    prev_new: Option<&str>,
+) -> ConffileState {
+    let Some(i) = installed else {
+        return ConffileState::Missing;
+    };
+    if Some(i) == dist {
+        return ConffileState::Unchanged;
+    }
+    if prev_new.is_some_and(|p| p != new) {
+        return ConffileState::ChangedUpstream;
+    }
+    ConffileState::Modified
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -292,5 +425,74 @@ mod tests {
         let old = "a\nb\n";
         assert_eq!(merge3(old, old, "a\nb\nc\n").unwrap(), "a\nb\nc\n");
         assert_eq!(merge3(old, "a\nX\nb\n", old).unwrap(), "a\nX\nb\n");
+    }
+
+    #[test]
+    fn registry_roundtrip_aaa() {
+        let mut reg = Registry::default();
+        reg.record(
+            "/etc/foo.conf",
+            RegistryRecord {
+                old: md5_hex(b"old"),
+                new: md5_hex(b"new"),
+                dist: md5_hex(b"dist"),
+            },
+        );
+        let text = reg.render();
+        let back = Registry::parse(&text);
+        assert_eq!(back.len(), 1);
+        assert_eq!(back.get("/etc/foo.conf").unwrap().new, md5_hex(b"new"));
+        // malformed lines skipped
+        let dirty = format!("garbage line\n{} bad\n{}", "x".repeat(32), text);
+        let parsed = Registry::parse(&dirty);
+        assert_eq!(parsed.len(), 1);
+    }
+
+    #[test]
+    fn registry_save_load_aaa() {
+        let dir = std::env::temp_dir().join(format!("ucf-reg-{}", std::process::id()));
+        let path = dir.join("registry");
+        let mut reg = Registry::load(&path).unwrap(); // missing → empty
+        assert_eq!(reg.len(), 0);
+        reg.record(
+            "/etc/a.conf",
+            RegistryRecord {
+                old: "a".repeat(32),
+                new: "b".repeat(32),
+                dist: "c".repeat(32),
+            },
+        );
+        reg.save(&path).unwrap();
+        let loaded = Registry::load(&path).unwrap();
+        assert_eq!(loaded.len(), 1);
+        reg.remove("/etc/a.conf");
+        assert_eq!(reg.len(), 0);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn classify_states_aaa() {
+        let h = |s: &str| md5_hex(s.as_bytes());
+        assert_eq!(
+            classify_state(None, &h("new"), Some(&h("d")), None),
+            ConffileState::Missing
+        );
+        assert_eq!(
+            classify_state(Some(&h("d")), &h("new"), Some(&h("d")), None),
+            ConffileState::Unchanged
+        );
+        assert_eq!(
+            classify_state(Some(&h("mod")), &h("new"), Some(&h("d")), Some(&h("new"))),
+            ConffileState::Modified
+        );
+        assert_eq!(
+            classify_state(Some(&h("mod")), &h("newer"), Some(&h("d")), Some(&h("new"))),
+            ConffileState::ChangedUpstream
+        );
+        // unmodified check wins over upstream-change
+        assert_eq!(
+            classify_state(Some(&h("d")), &h("newer"), Some(&h("d")), Some(&h("new"))),
+            ConffileState::Unchanged
+        );
     }
 }
