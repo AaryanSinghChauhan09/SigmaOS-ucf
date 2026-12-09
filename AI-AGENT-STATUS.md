@@ -7,11 +7,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-ucf
-- **Description:** Conffile update tool: three-way merge of .ucf-old/.ucf-new/.ucf-dist with keep/new/merge/force actions
-- **Implementation:** Rust crate — 2 source file(s), ~587 LOC
+- **Description:** ucf-compatible conffile manager: md5sum state registry, debconf prompting, three-way merge, dpkg-divert awareness
+- **Implementation:** Rust crate — 2 source file(s), ~2239 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: refresh AI-AGENT-STATUS.md (generated status, connections, agent rules) (2026-12-09)
+- **Last commit:** ucf: faithful port of the reference conffile manager (2026-12-09)
 - **Working tree:** clean
 
 ## Connection status
