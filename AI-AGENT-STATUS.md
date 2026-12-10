@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 2 source file(s), ~2239 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** ucf: faithful port of the reference conffile manager (2026-12-09)
+- **Last commit:** chore: regenerate agent status (2026-12-09)
 - **Working tree:** clean
 
 ## Connection status
