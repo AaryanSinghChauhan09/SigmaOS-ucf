@@ -7,7 +7,7 @@ description = "ucf-compatible conffile manager: md5sum state registry, debconf p
 upstream = []
 
 [contract]
-provides = ["sigmaos-ucf"]
+provides = ["sigmaos-ucf", "ucfr"]
 depends_on = []
 
 [maturity]

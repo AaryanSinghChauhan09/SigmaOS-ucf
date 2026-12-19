@@ -1,6 +1,6 @@
 ---
 name: sigmaos-ucf-maintenance
-description: Maintain SigmaOS-ucf (system): ucf-compatible conffile manager: md5sum state registry, debconf prompting, three-way merge, dpkg-divert awareness
+description: "Maintain SigmaOS-ucf (system): ucf-compatible conffile manager: md5sum state registry, debconf prompting, three-way merge, dpkg-divert awareness"
 ---
 
 # SigmaOS-ucf Maintenance & Parity Skill
