@@ -14,6 +14,8 @@ SigmaOS component. Automated agents must:
 
 - Read `.agents/skills/sigmaos-ucf-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
 
+- Also load `~/.agents/skills/sigmaos-universal-component-maintenance/SKILL.md` (universal rules for all SigmaOS repos).
+- Also load `~/.agents/skills/sigmaos-engineering-principles-extended/SKILL.md` (domain-specific rules).
 ## Component notes
 
 - `sigmaos-ucf` (src/lib.rs + src/main.rs): ucf-compatible conffile manager.
