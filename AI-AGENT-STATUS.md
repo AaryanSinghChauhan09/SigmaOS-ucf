@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-ucf
 - **Description:** ucf-compatible conffile manager: md5sum state registry, debconf prompting, three-way merge, dpkg-divert awareness
-- **Implementation:** Rust crate — 2 source file(s), ~2239 LOC
+- **Implementation:** Rust crate — 3 source file(s), ~3489 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** ucf: faithful port of the reference conffile manager (2026-12-09)
+- **Last commit:** docs: add Debian-edition readiness section to STATUS.md (2026-12-20)
 - **Working tree:** clean
 
 ## Connection status
@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** sigmaos-ucf
+- **Provides:** sigmaos-ucf, ucfr
 - **Depends on:** —
 
 ## AI agent rules for future development
@@ -43,3 +43,7 @@ Fleet-wide rules (apply to every change in this repo):
 - Never commit secrets/keys/tokens — env vars or a secret manager only.
 - Component docs live in the GitHub Wiki; this file is generated status,
   not prose documentation.
+- SigmaOS ships Arch-derived and Debian-derived (trixie) tracks. For
+  Debian-edition work follow the readiness gates in `STATUS.md`
+  (§4.1/§4.1a): d-i preseed parity, `--dry-run`-first destructive ops,
+  lintian/piuparts gates, signed `InRelease`, snapshot pinning.
