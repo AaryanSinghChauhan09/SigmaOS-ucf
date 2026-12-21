@@ -4,7 +4,7 @@ ucf-compatible conffile manager: md5sum state registry, debconf prompting, three
 
 ## Overview
 
-`SigmaOS-ucf` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-ucf` — ucf-compatible conffile manager: md5sum state registry, debconf prompting, three-way merge, dpkg-divert awareness. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
