@@ -1,15 +1,45 @@
 # SigmaOS-ucf
 
-ucf-compatible conffile manager: md5sum state registry under a state dir, debconf (or need-debconf) prompting, three-way merge via .ucf-dist cache, historical md5sum lookup, purge, and dpkg-divert awareness.
+> `ucf`-compatible conffile manager
+
+The "Update Configuration File" tool: decides whether a conffile shipped by
+a package update should replace, keep, or merge with the administrator's
+local version — using md5sum state, debconf prompting, three-way merge, and
+dpkg-divert awareness.
+
+## Details
+
+- **Kind:** binary + library (`SigmaOS-ucf`), also ships `ucfr`
+- **Language:** Rust
+- **Maturity:** Implemented — `cargo test`
+- **License:** GPL-3.0-or-later
+
+## Build & Test
+
+```sh
+cargo build --release
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
+```
 
 ## Usage
 
 ```sh
-sigmaos-ucf --help
+sigmaos-ucf [options] <old-file> <new-file> <target-file>
+sigmaos-ucf --three-way --debconf <file>... 
+sigmaos-ucf --purge / --summary / --verbose / --debug / --force
 ```
+
+Maintains `/var/lib/ucf/hashfile` and `/var/lib/ucf/hashdir` state;
+prompts via debconf unless `--force`/`--yes` semantics apply.
+
+## What's next
+
+Runtime integration — see `COMPONENT.toml`.
 
 ## See Also
 
-- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
-- [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) — fleet status & agent guide
-- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
+- [SigmaOS-dpkg-divert](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-divert) —
+  divert-aware counterpart
+- [SigmaOS-dpkg-query](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-query)
