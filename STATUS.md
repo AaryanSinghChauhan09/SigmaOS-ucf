@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Conffile update tool: three-way merge of .ucf-old/.ucf-new/.ucf-dist with keep/new/merge/force actions
+- **Description:** ucf-compatible conffile manager: md5sum state registry, debconf prompting, three-way merge, dpkg-divert awareness
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-ucf` · Version `0.1.0` · Kind `component` · Category `unclassified`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
