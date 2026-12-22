@@ -6,7 +6,7 @@ ucf-compatible conffile manager: md5sum state registry, debconf prompting, three
 
 SigmaOS-ucf is a SigmaOS component. **Language:** rust · **Tier:** 3 · **Stability:** beta
 
-**Provides:** `sigmaos-ucf` `ucfr`
+**Provides:** `sigmaos-ucf`, `ucfr`
 
 **Depends on:** (none)
 
