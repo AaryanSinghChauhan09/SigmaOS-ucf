@@ -39,3 +39,4 @@ SigmaOS component. Automated agents must:
 - Known approximation: non-UTF-8 argv bytes are lossy-converted
   (real sh passes raw bytes); valid-UTF-8 paths (e.g. UTF-8 conf names)
   are byte-exact.
+- Also load `.agents/skills/sigmaos-debian-mint-parity/SKILL.md`, `.agents/skills/sigmaos-testing-and-verification/SKILL.md`, and `.agents/skills/sigmaos-docs-wiki-and-security/SKILL.md`.
