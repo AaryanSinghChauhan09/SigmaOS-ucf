@@ -4,6 +4,7 @@ tier = 3
 stability = "beta"
 language = "rust"
 description = "ucf-compatible conffile manager: md5sum state registry, debconf prompting, three-way merge, dpkg-divert awareness"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
