@@ -92,7 +92,7 @@ Architecture: ${ARCH}
 Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
-Depends: libc6
+Depends: libc6, sensible-utils
 Description: ucf-compatible conffile manager
  sigmaos-ucf is the SigmaOS implementation of the ucf-compatible conffile manager tool.
 CTL
