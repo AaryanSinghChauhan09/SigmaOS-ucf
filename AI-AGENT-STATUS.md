@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-ucf
 - **Description:** ucf-compatible conffile manager: md5sum state registry, debconf prompting, three-way merge, dpkg-divert awareness
-- **Implementation:** Rust — 3 source file(s), ~3489 LOC + 1 shell script(s), ~79 LOC
+- **Implementation:** Rust — 3 source file(s), ~3489 LOC + 1 shell script(s), ~78 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** skills: add 10-distro parity benchmarks (2026-12-24)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
+- **Working tree:** clean
 
 ## Connection status
 
