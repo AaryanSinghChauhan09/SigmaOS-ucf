@@ -1,6 +1,7 @@
 ## SigmaOS-ucf
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-ucf — Development Plan
 - [ucf_Wiki](ucf_Wiki.md) — SigmaOS-ucf Component Wiki
 
 ## Fleet
